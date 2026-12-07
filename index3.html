@@ -1,0 +1,1219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --navy: #101a38;
+  --navy2: #25345b;
+  --pink: #f2a8c5;
+  --lightpink: #ffe3ed;
+  --paper: #fff9f7;
+  --ink: #34334f;
+  --muted: #837b91;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, #26365f, transparent 35%),
+    radial-gradient(circle at 85% 85%, #422d59, transparent 35%),
+    var(--navy);
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND STARS */
+
+#stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  color: #ffe1ed;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: .25; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* HEADER */
+
+header {
+  text-align: center;
+  padding: 30px 15px 5px;
+  position: relative;
+  z-index: 1;
+}
+
+header small {
+  color: var(--pink);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(27px, 5vw, 43px);
+  margin: 10px;
+}
+
+header h1 span {
+  color: var(--pink);
+  font-style: italic;
+}
+
+header p {
+  color: #c9c9dc;
+  font-size: 12px;
+}
+
+/* BOOK */
+
+.book-area {
+  min-height: 76vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.book {
+  width: min(92vw, 650px);
+  height: min(72vh, 680px);
+  min-height: 480px;
+  position: relative;
+  perspective: 1800px;
+  filter: drop-shadow(0 20px 30px #0006);
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px 15px 15px 5px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: inset 8px 0 12px #0000000c;
+}
+
+.page-content {
+  height: 100%;
+  overflow-y: auto;
+  padding: 42px 38px 35px 45px;
+  scrollbar-width: thin;
+  scrollbar-color: #e7afc6 transparent;
+}
+
+.page-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.page-content::-webkit-scrollbar-thumb {
+  background: #e7afc6;
+  border-radius: 10px;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 13px;
+  right: 20px;
+  font-family: 'Caveat', cursive;
+  font-size: 19px;
+  color: #b18da2;
+  pointer-events: none;
+}
+
+.chapter {
+  color: #c47799;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.page h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(27px, 5vw, 39px);
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+.page h2 span {
+  color: #d17b9d;
+  font-style: italic;
+}
+
+.page p {
+  color: #777187;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+
+.hand {
+  font-family: 'Caveat', cursive;
+  font-size: 26px !important;
+  color: #bd7195 !important;
+}
+
+/* COVER */
+
+.cover {
+  background:
+    radial-gradient(circle at center, #27365e, transparent 65%),
+    var(--navy);
+  color: white;
+  border: 5px solid #eaa9c5;
+  text-align: center;
+}
+
+.cover .page-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.cover .chapter {
+  color: var(--pink);
+}
+
+.cover h2 {
+  font-size: clamp(38px, 8vw, 65px);
+  color: white;
+}
+
+.cover h2 span {
+  color: var(--pink);
+}
+
+.cover p {
+  color: #e2dbea;
+}
+
+.cover-star {
+  font-size: 55px;
+  color: var(--pink);
+  margin-bottom: 25px;
+  animation: twinkle 3s infinite;
+}
+
+.cover-bottom {
+  font-family: 'Caveat', cursive;
+  font-size: 27px;
+  color: var(--pink);
+  margin-top: 20px;
+}
+
+/* SPIRAL DECORATION */
+
+.spiral {
+  width: 48px;
+  height: 48px;
+  border: 3px solid #e7a8c3;
+  border-radius: 50%;
+  position: absolute;
+  right: 24px;
+  top: 22px;
+  opacity: .7;
+}
+
+.spiral::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px solid #e7a8c3;
+  border-radius: 50%;
+}
+
+.spiral::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 2px solid #e7a8c3;
+  border-radius: 50%;
+}
+
+/* DECORATIVE STICKERS */
+
+.sticker {
+  display: inline-block;
+  padding: 10px 15px;
+  background: var(--lightpink);
+  color: #b66b90;
+  border-radius: 5px;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  transform: rotate(-4deg);
+  margin: 12px 0;
+}
+
+/* LETTER */
+
+.letter {
+  padding: 23px;
+  background: #fff0f5;
+  border-left: 4px solid #e8a4c1;
+  margin-top: 18px;
+}
+
+.letter p {
+  font-size: 13px;
+}
+
+.signature {
+  font-family: 'Caveat', cursive;
+  font-size: 28px;
+  color: #c27698;
+  margin-top: 15px;
+}
+
+/* TIMELINE */
+
+.timeline {
+  border-left: 2px dashed #e3a9c1;
+  padding-left: 25px;
+  margin: 25px 0 0 10px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 27px;
+}
+
+.timeline-item::before {
+  content: "✦";
+  position: absolute;
+  left: -33px;
+  top: 0;
+  color: #d17b9d;
+}
+
+.timeline-item small {
+  color: #c47799;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.timeline-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  margin: 7px 0;
+}
+
+.timeline-item p {
+  margin: 0;
+}
+
+/* REASONS */
+
+.reason {
+  padding: 15px;
+  margin: 13px 0;
+  background: #fff0f5;
+  border: 1px dashed #e4a8c2;
+  border-radius: 10px;
+}
+
+.reason h3 {
+  color: #b76d91;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.reason p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* PHOTOS */
+
+.photo {
+  max-width: 340px;
+  background: white;
+  padding: 10px 10px 17px;
+  margin: 20px auto;
+  box-shadow: 0 5px 15px #00000018;
+  transform: rotate(-2deg);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.photo div {
+  text-align: center;
+  color: #bd7195;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  margin-top: 10px;
+}
+
+/* SURPRISE */
+
+.surprise {
+  text-align: center;
+  padding-top: 35px;
+}
+
+.surprise-star {
+  font-size: 55px;
+  color: #d17b9d;
+  margin-bottom: 20px;
+}
+
+.secret-message {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  background: #fff0f5;
+  border-radius: 12px;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* BUTTONS */
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 8px 10px 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.btn {
+  border: none;
+  padding: 12px 23px;
+  background: var(--pink);
+  color: var(--navy);
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #ffd5e5;
+  transform: translateY(-3px);
+}
+
+.btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#counter {
+  color: #ded9ec;
+  font-size: 13px;
+}
+
+.hint {
+  text-align: center;
+  color: #bcbcd2;
+  font-size: 12px;
+  padding: 0 10px 25px;
+  position: relative;
+  z-index: 1;
+}
+
+/* PAGE TURN ANIMATION */
+
+.flip-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  overflow: hidden;
+  color: var(--ink);
+  border-radius: 5px 15px 15px 5px;
+  backface-visibility: hidden;
+}
+
+.flip-face.back {
+  transform: rotateY(180deg);
+}
+
+.flip-sheet.forward {
+  animation: forward .75s ease-in-out forwards;
+}
+
+.flip-sheet.backward {
+  animation: backward .75s ease-in-out forwards;
+}
+
+@keyframes forward {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
+}
+
+@keyframes backward {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(180deg); }
+}
+
+/* CONFETTI */
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+  header {
+    padding-top: 22px;
+  }
+
+  .book-area {
+    min-height: auto;
+    padding: 20px 8px;
+  }
+
+  .book {
+    width: 95vw;
+    height: 68vh;
+    min-height: 470px;
+  }
+
+  .page-content {
+    padding: 35px 22px 30px 30px;
+  }
+
+  .cover .page-content {
+    padding: 20px;
+  }
+
+  .page p {
+    font-size: 13px;
+  }
+
+  .spiral {
+    width: 35px;
+    height: 35px;
+    top: 15px;
+    right: 14px;
+  }
+
+  .spiral::before { inset: 6px; }
+  .spiral::after { inset: 12px; }
+
+  .controls {
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 11px 17px;
+    font-size: 12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .star, .cover-star {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<canvas id="confetti"></canvas>
+
+<header>
+  <small>A little book of us</small>
+  <h1>Our <span>little universe</span></h1>
+  <p>Eight pages. A million feelings. One friendship.</p>
+</header>
+
+<div class="book-area">
+  <div class="book" id="book">
+    <div class="page" id="currentPage"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn" id="prev" onclick="turnPage(-1)">← Previous</button>
+  <span id="counter">1 / 8</span>
+  <button class="btn" id="next" onclick="turnPage(1)">Next →</button>
+</div>
+
+<div class="hint">Swipe left or right to turn the pages</div>
+
+<script>
+
+/* ===================================
+   YOUR 8 SCRAPBOOK PAGES
+=================================== */
+
+const pages = [
+
+/* PAGE 1: COVER */
+`
+<div class="page cover">
+  <div class="page-content">
+    <div class="cover-star">✦</div>
+    <div class="chapter">A collection of memories</div>
+    <h2>Our little<br><span>universe</span></h2>
+    <p>A book filled with friendship, memories and feelings.</p>
+    <div class="cover-bottom">Made just for you ♡</div>
+    <div style="color:#f2a8c5;font-size:23px;margin-top:25px">
+      ✦　✧　✦
+    </div>
+  </div>
+</div>
+`,
+
+/* PAGE 2: WELCOME */
+`
+<div class="spiral"></div>
+<div class="chapter">Chapter 01 · Welcome</div>
+
+<h2>Hey, <span>you!</span></h2>
+
+<p>
+Welcome to our little corner of the universe.
+A tiny scrapbook dedicated to a friendship
+that means more than words can explain.
+</p>
+
+<p>
+This isn't just a collection of pages.
+It's a collection of feelings, memories,
+random conversations, your importance and
+everything in between.
+</p>
+
+<div class="sticker">A little something for you ♡</div>
+
+<p>
+So take your time, turn every page and
+remember that someone out there is
+really glad to have you in their story.
+</p>
+
+<p class="hand">Let's begin our little journey...</p>
+`,
+
+/* PAGE 3: I MISS YOU */
+`
+<div class="spiral"></div>
+<div class="chapter">Chapter 02 · A feeling</div>
+
+<h2>I <span>miss</span> you.</h2>
+
+<p>
+I don't think I ever properly told you
+how much I misses you.
+</p>
+
+<p>
+I miss our random conversations,
+our endless yapping, our stupid jokes
+and those little moments that somehow
+made my entire day.
+</p>
+
+<p>
+Sometimes I wished I could just go back
+to those days when everything felt simple
+and we could talk without thinking twice.
+</p>
+
+<p>
+I know things aren't always perfect.
+Friendships have their ups and downs,
+but some people leave a space in your
+life that is difficult to explain.
+</p>
+
+<p class="hand">
+And honestly, I miss having you around.
+</p>
+
+<div style="text-align:center;font-size:28px;color:#d17b9d">
+✦ ♡ ✦
+</div>
+`,
+
+/* PAGE 4: LETTER */
+`
+<div class="chapter">Chapter 03 · A letter for you</div>
+
+<h2>Dear <span>appuuu,</span></h2>
+
+<div class="letter">
+<p>Hey,</p>
+
+<p>
+Pata hai, kabhi-kabhi sochti hoon ki hum dono strangers se friends kaise bane the, aur phir ek time aisa bhi aaya jab hum ek dusre ke liye itne important ho gaye. Ek waqt tha jab mujhe tumhe har chhoti-badi baat batani hoti thi. Koi funny incident ho, koi stupid thought ho, koi random reel ho, sabse pehle tum yaad aati thi.
+
+Mujhe nahi pata tumhe humari friendship ke woh din yaad hain ya nahi, but mujhe yaad hain. Bohot achhe se yaad hain.
+
+Mujhe woh conversations yaad hain, woh random bakwaas, woh laughs, woh secrets, woh promises, aur woh feeling ki haan, finally mujhe koi aisa insaan mila hai jiske saamne mujhe pretend nahi karna padta.
+
+I know hum dono perfect nahi the. Galtiyan meri bhi thi, Kabhi misunderstandings hui, kabhi ego beech mein aaya, kabhi third person ki wajah se things complicated hui. But maine kabhi imagine nahi kiya tha ki ek din hum itne unfamiliar ho jayenge.
+</p>
+
+<p>
+Tumhe pata hai, main tumhare liye scrapbook website bana rahi thi. Har page mein kuch na kuch special rakhna chahti thi. Socha tha tumhe send karungi aur tumhare face par ek smile aayegi. Lekin jab send karne gayi, tab pata chala ki tumne mujhe block kar diya hai.
+
+That moment hurt more than I can explain.
+
+Not because you blocked me, but because main us waqt bhi humari friendship ke liye kuch beautiful bana rahi thi, jab shayad tum us friendship ko apni life se already remove kar chuki thi.
+
+Maine tumhe wapas paane ki koshish ki. Kabhi sorry bola, kabhi explain kiya, kabhi friendship ke liye poocha. Aur jab tumne kaha ki tum ise continue nahi karna chahti, maine tumhara decision respect kiya.
+
+But honestly? Dil ko samjhana itna easy nahi hota.
+
+I don't hate you. I don't want anything bad for you. Aur na hi main chahti hoon ki tum sirf meri feelings ki wajah se friendship continue karo. Friendship tabhi achhi lagti hai jab dono log genuinely rehna chahte hon.
+</p>
+
+<p>
+Bas ek baat hai jo shayad tum kabhi samajh nahi paogi: tum meri life ka ek aisa chapter thi jise maine kabhi temporary samajhkar nahi likha tha.
+
+Maybe humari story ka happy ending nahi tha. Maybe hum dono ek dusre ki life mein hamesha rehne ke liye nahi aaye the. But that doesn't mean jo bhi tha, woh fake tha.
+
+I genuinely hope tum life mein bohot khush raho. Tumhe aise log milein jo tumhe samjhein, tumhari care karein aur tumhe kabhi apni worth question na karne dein.
+</p>
+
+<p>
+Aur agar kabhi humari yaad aaye, toh please sirf fights aur misunderstandings yaad mat karna. Kabhi woh do pagal log bhi yaad kar lena jo ek waqt par itni saari baatein kiya karte the.
+
+I don't know if we'll ever talk like before again. Maybe we will, maybe we won't.
+
+But thank you, Aparna. For the memories, the laughs, the conversations and for being a part of my life.
+</p>
+
+<p>
+You were important to me. You still are, in a way.
+
+Take care of yourself.
+
+
+</p>
+
+<div class="signature">
+With lots of love,<br>
+From someone who genuinely wanted this friendship to last. ♡
+</div>
+</div>
+`,
+
+/* PAGE 5: TIMELINE */
+`
+<div class="chapter">Chapter 04 · Our journey</div>
+
+<h2>Our little <span>timeline</span></h2>
+
+<p>Every friendship has a story. Here's ours.</p>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<small>THE BEGINNING</small>
+<h3>Strangers to friends</h3>
+<p>Who knew a random beginning would become so special?</p>
+</div>
+
+<div class="timeline-item">
+<small>THE YAPPING ERA</small>
+<h3>Endless conversations</h3>
+<p>Random topics, silly jokes and conversations that never ended.</p>
+</div>
+
+<div class="timeline-item">
+<small>THE TWIST</small>
+<h3>Me ghosting ya</h3>
+<p>srry for all the pain i gave to you.</p>
+</div>
+
+<div class="timeline-item">
+<small>THE UPS ND DOWNS</small>
+<h3>Learning and growing</h3>
+<p>Not every chapter was easy, but every experience taught us something.</p>
+</div>
+
+<div class="timeline-item">
+<small>FUTURE</small>
+<h3>More memories ahead</h3>
+<p>idk its end or what but yeah take care.</p>
+</div>
+
+</div>
+`,
+
+/* PAGE 6: REASONS */
+`
+<div class="spiral"></div>
+<div class="chapter">Chapter 05 · A list</div>
+
+<h2>Reasons why you're <span>special</span></h2>
+
+<div class="reason">
+<h3>01. Your personality</h3>
+<p>Because you are unapologetically yourself.</p>
+</div>
+
+<div class="reason">
+<h3>02. Your yapping</h3>
+<p>Because even the most random conversations are fun with you.</p>
+</div>
+
+<div class="reason">
+<h3>03. Your presence</h3>
+<p>Because you can make ordinary days memorable.</p>
+</div>
+
+<div class="reason">
+<h3>04. Our memories</h3>
+<p>Because every little moment has its own place in my heart.</p>
+</div>
+
+<div class="reason">
+<h3>05. Your friendship</h3>
+<p>Because I'm genuinely glad our paths crossed.</p>
+</div>
+
+<div class="reason">
+<h3>06. Simply you</h3>
+<p>Because you don't need to be anyone else to be important.</p>
+</div>
+
+<p class="hand" style="text-align:center">
+And a million more reasons...
+</p>
+`,
+
+/* PAGE 7: THANK YOU LETTER */
+`
+<div class="chapter">Chapter 06 · From my heart</div>
+
+<h2>Thank <span>you.</span></h2>
+
+<div class="letter">
+<p>Dear you,</p>
+
+<p>
+I don't even know where to start, because jitna bhi likh loon, shayad utna kabhi express nahi kar paaungi jitna tum meri life ka ek important part rahi ho.
+
+Thank you, Aparna. Thank you for existing in my life, even if it was only for a certain period of time.
+
+Thank you for all those random conversations, stupid jokes, endless yapping sessions, silly arguments, secrets, laughs and memories. Thank you for listening to my nonsense, for sharing your nonsense with me, and for making ordinary days feel a little less ordinary.
+
+Do you remember how we met? Two complete strangers who somehow became such an important part of each other's lives. Who knew ki PW par mili do random girls ek din itni saari memories bana lengi?
+
+I never thought ki ek online friendship mere liye itni meaningful ho sakti hai. Tumse kabhi physically mili nahi, tumhare saath school ke corridors share nahi kiye, na kabhi saath baithkar lunch kiya, but somehow tum meri daily life ka part ban gayi thi.
+
+Tumhare messages ka wait karna, tumhe har chhoti baat batana, random reels bhejna, ek dusre ko samajhna — these little things became a part of my routine.
+</p>
+
+<p>
+And honestly, I'm grateful for that.
+
+I know humari friendship perfect nahi thi. We had misunderstandings, arguments, mistakes and moments when we couldn't understand each other. Maybe kabhi maine tumhe hurt kiya, maybe tumne bhi mujhe. But despite everything, I don't want our entire friendship to be remembered only through its ending.
+
+I want to rememer the beginning too.
+
+The version of us that didn't need reasons to talk. The version of us that could turn the most boring conversation into something funny. The version of us that once thought this friendship would last forever.
+
+Thank you for making me feel that I had someone to share my little world with. Thank you for the memories that still make me smile. Thank you for being someone I could once call my best friend..
+</p>
+
+<p>
+nd Aparna, I'm sorry for the moments when I wasn't the friend you needed. I'm sorry for the times I couldn't understand you. I was learning too, and I know I wasn't perfect.
+
+I won't ask you to come back. I won't ask you to change your decision. I respect what you want, even if accepting it is difficult for me.
+
+But I hope you never think that our friendship meant nothing to me. Because it did. It meant a lot.
+
+Maybe one day, years from now, we'll randomly remember each other. Maybe we'll come across an old screenshot, an old conversation or something that reminds us of those days.
+
+And if that ever happens, I hope you smile.
+
+Because somewhere in Maharashtra, there was a girl who was genuinely thankful that she got to know a girl from Uttar Pradesh named Aparna.
+</p>
+
+<p>
+I don't know what place I'll have in your memories, but you will always have a chapter in mine.
+
+Thank you for being a part of my story, Aparna.
+
+Some people stay, some people leave, but the memories they give us become a part of who we are.
+
+I hope life treats you kindly. I hope you achieve everything you've ever dreamed of. I hope you laugh a little louder, worry a little less and always have people around you who make you feel loved.
+</p>
+
+<p>
+And lastly, thank you for the friendship that once made two strangers feel a little less like strangers.
+
+.
+</p>
+
+<div class="signature">
+With love and gratitude,<br>
+Your once-upon-a-time best friend ♡
+</div>
+</div>
+`,
+
+/* PAGE 8: SURPRISE */
+`
+<div class="surprise">
+
+<div class="surprise-star">✦</div>
+
+<div class="chapter">Chapter 07 · The final page</div>
+
+<h2>One last <span>surprise</span></h2>
+
+<p>
+You've reached the last page...
+but I saved one little thing for you.
+</p>
+
+<button class="btn" onclick="openSurprise()">
+Open your surprise ♡
+</button>
+
+<div class="secret-message" id="secret">
+
+<div style="font-size:40px;color:#d17b9d">✦ ♡ ✦</div>
+
+<h2>You are a special part of my story.</h2>
+
+<p>
+Out of all the people I could have met,
+I'm glad our paths crossed.
+</p>
+
+<p>
+I hope life gives u more reasons to
+laugh, more memories to collect,
+more conversations to have and
+more beautiful chapters to write.
+</p>
+
+<p class="hand">
+This isn't goodbye. It's just the end
+of this little scrapbook.
+</p>
+
+<p style="font-size:25px;color:#d17b9d">
+♡ ♡ ♡
+</p>
+
+</div>
+</div>
+`
+
+];
+
+
+/* ===================================
+   PAGE DISPLAY
+=================================== */
+
+let current = 0;
+let busy = false;
+
+const book = document.getElementById("book");
+const currentPage = document.getElementById("currentPage");
+const counter = document.getElementById("counter");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+
+function renderPage(index) {
+  currentPage.innerHTML = `
+    <div class="page-content">${pages[index]}</div>
+    <div class="page-number">${index + 1}</div>
+  `;
+
+  currentPage.className = "page";
+
+  if (index === 0) {
+    currentPage.classList.add("cover");
+  }
+}
+
+function updateControls() {
+  counter.textContent = `${current + 1} / ${pages.length}`;
+  prev.disabled = current === 0;
+  next.disabled = current === pages.length - 1;
+}
+
+function turnPage(direction) {
+
+  if (busy) return;
+
+  const target = current + direction;
+
+  if (target < 0 || target >= pages.length) return;
+
+  busy = true;
+
+  const oldContent = currentPage.innerHTML;
+
+  const sheet = document.createElement("div");
+  sheet.className = "flip-sheet";
+
+  const front = document.createElement("div");
+  front.className = "flip-face";
+  front.innerHTML = oldContent;
+
+  const back = document.createElement("div");
+  back.className = "flip-face back";
+  back.innerHTML = `
+    <div class="page-content">${pages[target]}</div>
+    <div class="page-number">${target + 1}</div>
+  `;
+
+  sheet.appendChild(front);
+  sheet.appendChild(back);
+  book.appendChild(sheet);
+
+  current = target;
+  renderPage(current);
+  updateControls();
+
+  sheet.classList.add(
+    direction === 1 ? "forward" : "backward"
+  );
+
+  if (current === 2) {
+    launchConfetti();
+  }
+
+  setTimeout(() => {
+    sheet.remove();
+    busy = false;
+  }, 780);
+}
+
+
+/* ===================================
+   MOBILE SWIPE
+=================================== */
+
+let startX = 0;
+let startY = 0;
+
+book.addEventListener("touchstart", (e) => {
+  startX = e.changedTouches[0].screenX;
+  startY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+book.addEventListener("touchend", (e) => {
+
+  const dx = e.changedTouches[0].screenX - startX;
+  const dy = e.changedTouches[0].screenY - startY;
+
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+    turnPage(dx < 0 ? 1 : -1);
+  }
+
+}, { passive: true });
+
+
+/* KEYBOARD SUPPORT */
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") turnPage(1);
+  if (e.key === "ArrowLeft") turnPage(-1);
+});
+
+
+/* ===================================
+   SURPRISE BUTTON
+=================================== */
+
+function openSurprise() {
+
+  const secret = document.getElementById("secret");
+
+  if (!secret) return;
+
+  secret.style.display = "block";
+
+  launchConfetti();
+
+  secret.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+
+/* ===================================
+   STARS
+=================================== */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 75; i++) {
+
+  const star = document.createElement("span");
+
+  star.className = "star";
+  star.textContent = Math.random() > .5 ? "✦" : "✧";
+
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize = (Math.random() * 14 + 7) + "px";
+  star.style.animationDelay = Math.random() * 4 + "s";
+
+  stars.appendChild(star);
+}
+
+
+/* ===================================
+   CONFETTI ANIMATION
+=================================== */
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let running = false;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function launchConfetti() {
+
+  const colors = [
+    "#f2a8c5",
+    "#ffdce9",
+    "#c3cfff",
+    "#d8b8f5",
+    "#fff0a8",
+    "#ffffff"
+  ];
+
+  for (let i = 0; i < 160; i++) {
+
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * 200,
+      size: Math.random() * 8 + 3,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      speed: Math.random() * 4 + 2,
+      drift: Math.random() * 4 - 2,
+      rotation: Math.random() * 360,
+      spin: Math.random() * 8 - 4
+    });
+
+  }
+
+  if (!running) {
+    running = true;
+    animate();
+  }
+}
+
+function animate() {
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+
+    p.y += p.speed;
+    p.x += p.drift;
+    p.rotation += p.spin;
+
+    ctx.save();
+
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation * Math.PI / 180);
+
+    ctx.fillStyle = p.color;
+    ctx.fillRect(
+      -p.size / 2,
+      -p.size / 2,
+      p.size,
+      p.size * .7
+    );
+
+    ctx.restore();
+  });
+
+  particles = particles.filter(
+    p => p.y < canvas.height + 30
+  );
+
+  if (particles.length > 0) {
+    requestAnimationFrame(animate);
+  } else {
+    running = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+
+/* ===================================
+   START
+=================================== */
+
+renderPage(0);
+updateControls();
+
+setTimeout(launchConfetti, 500);
+
+</script>
+</body>
+</html>
